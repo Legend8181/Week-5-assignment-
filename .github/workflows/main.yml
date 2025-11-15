@@ -1,0 +1,68 @@
+#design your own class
+# Parent Class
+class Device:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def device_info(self):
+        return f"{self.brand} {self.model}"
+    
+    def turn_on(self):
+        return "Device is powering on..."
+
+
+# Child Class (inherits from Device)
+class Smartphone(Device):
+    def __init__(self, brand, model, os, storage):
+        super().__init__(brand, model)   # Initialize parent attributes
+        self.os = os
+        self.storage = storage
+    
+    def take_photo(self):
+        return "📸 Photo captured!"
+    
+    # Polymorphism: overriding a parent method
+    def turn_on(self):
+        return f"{self.brand} {self.model} booting {self.os}..."
+
+    def phone_info(self):
+        return f"{self.brand} {self.model} | OS: {self.os} | Storage: {self.storage}GB"
+
+
+# Creating objects
+phone1 = Smartphone("Samsung", "Galaxy S23", "Android 14", 256)
+phone2 = Smartphone("Apple", "iPhone 15", "iOS 17", 128)
+
+print(phone1.phone_info())
+print(phone1.turn_on())
+print(phone2.phone_info())
+print(phone2.take_photo())
+
+#pilymormism challenge 
+class Vehicle:
+    def move(self):
+        # Base method (can be overridden)
+        print("Vehicle is moving")
+
+class Car(Vehicle):
+    def move(self):
+        print("🚗 Driving on the road")
+
+class Plane(Vehicle):
+    def move(self):
+        print("✈️ Flying in the sky")
+
+class Boat(Vehicle):
+    def move(self):
+        print("🚤 Sailing on water")
+
+# Creating objects
+v1 = Car()
+v2 = Plane()
+v3 = Boat()
+
+# Calling the same method name on different objects
+v1.move()
+v2.move()
+v3.move()
